@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شاشة — كل جديد السينما على شاشة واحدة</title>
+<meta name="description" content="نسخة سينمائية من واجهة شاشة: مواعيد العرض والتريلرات الرسمية للأفلام والمسلسلات، بالعربية.">
+<meta name="theme-color" content="#08080A">
+<meta property="og:title" content="شاشة — نسخة سينمائية">
+<meta property="og:description" content="مواعيد العرض والتريلرات الرسمية، بالعربية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#08080A}
+:root{--bg:#08080A;--ink:#F4F0E9;--mut:rgba(244,240,233,.56);--line:rgba(244,240,233,.14);--acc:#6A35D8;--acc-l:#a98bff}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.nav{position:fixed;top:18px;inset-inline:0;z-index:50;display:flex;justify-content:center}
+.nav-in{display:flex;align-items:center;gap:26px;padding:9px 10px 9px 18px;border-radius:999px;background:rgba(12,12,15,.62);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.logo{font-family:"Noto Kufi Arabic";font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none;padding-inline-start:6px}
+.logo span{color:var(--acc-l)}
+.nav-links{display:flex;gap:20px;font-size:13.5px}
+.nav-links a{text-decoration:none;color:var(--mut);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-size:13px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#0a0a0c;font-weight:500;text-decoration:none;transition:transform .2s}
+.nav-cta:hover{transform:translateY(-1px)}
+.hero{position:relative;padding-top:min(15vh,140px);overflow:hidden}
+.hero::before{content:"";position:absolute;top:-20%;inset-inline-start:50%;transform:translateX(50%);width:1100px;height:820px;background:radial-gradient(50% 50% at 50% 50%,rgba(106,53,216,.30),rgba(8,8,10,0) 68%);filter:blur(10px);pointer-events:none}
+.hero-copy{position:relative;text-align:center;padding-inline:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.22em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 15px;margin-bottom:26px}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--acc-l);box-shadow:0 0 12px var(--acc-l)}
+h1{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(40px,7.4vw,102px);line-height:1.06;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--mut)}
+.sub{max-width:34rem;margin:22px auto 0;font-size:clamp(15px,1.5vw,18px);color:var(--mut)}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;transition:transform .2s,border-color .2s}
+.btn.primary{background:var(--ink);color:#0a0a0c}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:rgba(244,240,233,.34)}
+.band{position:relative;margin-top:clamp(26px,3.6vh,46px);height:clamp(250px,30vw,360px);perspective:1400px;overflow:hidden;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.band.drag{cursor:grabbing}
+.band-in{position:absolute;inset:0;transform-style:preserve-3d}
+.bc{position:absolute;top:50%;inset-inline-start:0;width:clamp(132px,15vw,190px);aspect-ratio:2/3;padding:0;border-radius:16px;overflow:hidden;background:#14141a;box-shadow:0 30px 60px -22px rgba(0,0,0,.85);will-change:transform}
+.bc img{width:100%;height:100%;object-fit:cover}
+.bc-meta{position:absolute;inset-inline:0;bottom:0;padding:34px 10px 9px;background:linear-gradient(to top,rgba(4,4,6,.94),rgba(4,4,6,0));text-align:start;opacity:0;transition:opacity .3s}
+.bc:hover .bc-meta{opacity:1}
+.bc-meta b{display:block;font-size:11.5px;font-weight:500;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-meta i{display:block;font-style:normal;font-size:10px;color:var(--mut);margin-top:2px}
+.band-hint{text-align:center;font-size:11.5px;letter-spacing:.16em;color:rgba(244,240,233,.34);margin:14px 0 0}
+.strip{border-block:1px solid var(--line);margin-top:clamp(40px,7vh,80px);padding:18px 0}
+.strip-in{display:flex;justify-content:center;gap:clamp(24px,6vw,74px);flex-wrap:wrap;font-size:12px;letter-spacing:.14em;color:var(--mut)}
+.strip b{display:block;font-family:"Noto Kufi Arabic";font-size:clamp(19px,2.4vw,26px);color:var(--ink);font-weight:700;margin-bottom:2px}
+.sec{padding:clamp(64px,10vh,118px) 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.15;margin:0;letter-spacing:-.02em}
+.sec-head p{margin:6px 0 0;color:var(--mut);font-size:14.5px;max-width:32rem}
+.count{font-size:12px;color:var(--mut);letter-spacing:.1em;border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+.chip{font-size:13px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--mut);transition:all .2s}
+.chip:hover{color:var(--ink);border-color:rgba(244,240,233,.3)}
+.chip.on{background:var(--ink);color:#0a0a0c;border-color:var(--ink);font-weight:500}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.03)}
+.search input{background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:13px;width:150px}
+.search input::placeholder{color:rgba(244,240,233,.38)}
+.search svg{width:14px;height:14px;fill:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:clamp(14px,2vw,26px) clamp(12px,1.6vw,20px)}
+.card{position:relative;animation:rise .6s both}
+.card-hit{display:block;width:100%;padding:0;text-align:start;position:relative}
+.art{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:#13131a;box-shadow:0 18px 34px -22px rgba(0,0,0,.9)}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card:hover .art img{transform:scale(1.045)}
+.typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;background:linear-gradient(155deg,#2a2440 0%,#171426 55%,#0d0d13 100%);border:1px solid rgba(169,139,255,.18);border-radius:14px}
+.typo span{font-size:10px;letter-spacing:.18em;color:#c4b0ff}
+.typo b{font-family:"Noto Kufi Arabic";font-size:17px;line-height:1.35;font-weight:700;color:#F4F0E9;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.typo i{font-style:normal;font-size:10px;letter-spacing:.3em;color:var(--mut)}
+.typo.small{padding:12px 10px}
+.typo.small b{font-size:12.5px}
+.play{position:absolute;bottom:10px;inset-inline-start:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,14,.55);border:1px solid rgba(244,240,233,.28);backdrop-filter:blur(6px);opacity:0;transform:translateY(6px);transition:all .3s;z-index:2}
+.play svg{width:13px;height:13px;fill:var(--ink);margin-inline-start:1px}
+.card:hover .play{opacity:1;transform:none}
+.tag{position:absolute;top:10px;inset-inline-end:10px;font-size:10.5px;padding:4px 9px;border-radius:999px;background:rgba(8,8,10,.62);border:1px solid rgba(244,240,233,.18);backdrop-filter:blur(8px);z-index:2}
+.card h3{font-size:14px;font-weight:500;margin:11px 0 3px;line-height:1.35}
+.card .date{font-size:12px;color:var(--mut);margin:0}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.up{flex:0 0 auto;width:238px;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);scroll-snap-align:start;text-align:start;transition:border-color .25s,background .25s}
+.up:hover{border-color:rgba(244,240,233,.3);background:rgba(255,255,255,.05)}
+.up-art{flex:0 0 56px;width:56px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#14141a;position:relative}
+.up-art img{width:100%;height:100%;object-fit:cover}
+.up-txt b{display:block;font-size:13px;font-weight:500;line-height:1.3;margin-bottom:4px}
+.up-txt i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tc{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#13131a;text-align:start}
+.tc img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),filter .4s;filter:saturate(.92) brightness(.8)}
+.tc:hover img{transform:scale(1.04);filter:saturate(1) brightness(.95)}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,9,.92),rgba(6,6,9,.05) 62%)}
+.tc-play{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(244,240,233,.12);border:1px solid rgba(244,240,233,.34);backdrop-filter:blur(8px);z-index:2}
+.tc-play svg{width:15px;height:15px;fill:var(--ink);margin-inline-start:1px}
+.tc-txt{position:absolute;inset-inline:16px;bottom:14px;z-index:2}
+.tc-txt i{font-style:normal;font-size:10.5px;letter-spacing:.16em;color:var(--acc-l)}
+.tc-txt b{display:block;font-size:15px;font-weight:500;margin-top:3px}
+footer{margin-top:clamp(70px,11vh,130px);border-top:1px solid var(--line);padding:44px 0 60px;color:var(--mut);font-size:13px}
+.fgrid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.fbrand{font-family:"Noto Kufi Arabic";font-weight:700;font-size:22px;color:var(--ink)}
+.fbrand span{color:var(--acc-l)}
+footer a{color:rgba(244,240,233,.8);text-decoration:none;border-bottom:1px solid var(--line)}
+.fmeta{max-width:34rem;line-height:1.75;font-size:12px}
+.lb{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(4,4,6,.9);backdrop-filter:blur(14px);padding:22px}
+.lb.on{display:grid}
+.lb-in{width:min(1000px,94vw)}
+.lb-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.lb-frame iframe{width:100%;height:100%;border:0}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.lb-bar b{font-size:16px;font-weight:500}
+.lb-bar i{font-style:normal;color:var(--mut);font-size:12.5px;display:block;margin-top:2px}
+.lb-close{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13px}
+.lb-close:hover{background:rgba(255,255,255,.07)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:720px){
+ .nav-links{display:none}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+ .band{height:300px}
+ .search{margin-inline-start:0;width:100%}
+ .search input{width:100%}
+ .strip-in{gap:22px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="nav"><div class="nav-in">
+  <a class="logo" href="#top">شاشة<span>.</span></a>
+  <div class="nav-links"><a href="#now">في السينما الآن</a><a href="#soon">قادم في 2027</a><a href="#tr">التريلرات</a><a href="https://shasha-cinema.pages.dev/about.html">عن شاشة</a></div>
+  <a class="nav-cta" href="#now">تصفح الآن</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <span class="eyebrow"><i></i>نسخة سينمائية · معاينة</span>
+    <h1>كل جديد السينما<br><em>على شاشة واحدة</em></h1>
+    <p class="sub">مواعيد العرض والتريلرات الرسمية، بالعربية. 64 عنواناً نتابعها الآن، من هوليود إلى كوريا والهند والأنيميشن.</p>
+    <div class="actions"><a class="btn primary" href="#now">تصفح الأفلام<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn ghost" href="#tr">شاهد التريلرات</a></div>
+  </div>
+  <div class="band" id="band" aria-label="شريط البوسترات"><div class="band-in" id="bandin">
+  <button class="bc" data-slug="baawri" data-yt="hJy8XoK2ZBY" aria-label="Baawri"><img src="img/poster/baawri.jpg" alt="بوستر Baawri" loading="lazy" decoding="async"><span class="bc-meta"><b>Baawri</b><i>8 يناير 2027</i></span></button><button class="bc" data-slug="monster-salman-khan" data-yt="GYgYqnsIUnU" aria-label="Monster"><img src="img/poster/monster-salman-khan.jpg" alt="بوستر Monster" loading="lazy" decoding="async"><span class="bc-meta"><b>Monster</b><i>27 مايو 2027</i></span></button><button class="bc" data-slug="bridgerton-season-5" data-yt="ovCGEfTqDdo" aria-label="Bridgerton (Season 5)"><img src="img/poster/bridgerton-season-5.jpg" alt="بوستر Bridgerton (Season 5)" loading="lazy" decoding="async"><span class="bc-meta"><b>Bridgerton (Season 5)</b><i>13 مايو 2027</i></span></button><button class="bc" data-slug="doctor-foster-season-3" data-yt="" aria-label="Doctor Foster (Series 3)"><img src="img/poster/doctor-foster-season-3.jpg" alt="بوستر Doctor Foster (Series 3)" loading="lazy" decoding="async"><span class="bc-meta"><b>Doctor Foster (Series 3)</b><i>1 يناير 2027</i></span></button><button class="bc" data-slug="sekiro-no-defeat" data-yt="9uAqB6fFYIk" aria-label="Sekiro: No Defeat"><img src="img/poster/sekiro-no-defeat.jpg" alt="بوستر Sekiro: No Defeat" loading="lazy" decoding="async"><span class="bc-meta"><b>Sekiro: No Defeat</b><i>6 يناير 2027</i></span></button><button class="bc" data-slug="anything-but-ghosts" data-yt="4uzj1c_PFMM" aria-label="Anything but Ghosts"><img src="img/poster/anything-but-ghosts.jpg" alt="بوستر Anything but Ghosts" loading="lazy" decoding="async"><span class="bc-meta"><b>Anything but Ghosts</b><i>7 مايو 2027</i></span></button><button class="bc" data-slug="legend-of-zelda-movie" data-yt="nij2SeF120M" aria-label="The Legend of Zelda"><img src="img/poster/legend-of-zelda-movie.jpg" alt="بوستر The Legend of Zelda" loading="lazy" decoding="async"><span class="bc-meta"><b>The Legend of Zelda</b><i>30 أبريل 2027</i></span></button><button class="bc" data-slug="not-alone" data-yt="XP4GCk7IcuY" aria-label="Not Alone"><img src="img/poster/not-alone.jpg" alt="بوستر Not Alone" loading="lazy" decoding="async"><span class="bc-meta"><b>Not Alone</b><i>16 أبريل 2027</i></span></button><button class="bc" data-slug="play-house" data-yt="BebPcLANCgg" aria-label="Play House"><img src="img/poster/play-house.jpg" alt="بوستر Play House" loading="lazy" decoding="async"><span class="bc-meta"><b>Play House</b><i>2 أبريل 2027</i></span></button><button class="bc" data-slug="adhure-hum-adhure-tum" data-yt="M2wxzsMf7Fw" aria-label="Adhure Hum Adhure Tum"><img src="img/poster/adhure-hum-adhure-tum.jpg" alt="بوستر Adhure Hum Adhure Tum" loading="lazy" decoding="async"><span class="bc-meta"><b>Adhure Hum Adhure Tum</b><i>24 ديسمبر 2026</i></span></button><button class="bc" data-slug="om-film" data-yt="3PApTacjRFk" aria-label="O.M"><img src="img/poster/om-film.jpg" alt="بوستر O.M" loading="lazy" decoding="async"><span class="bc-meta"><b>O.M</b><i>18 ديسمبر 2026</i></span></button><button class="bc" data-slug="karoshi" data-yt="kFaq56Xp_Z8" aria-label="Karōshi"><img src="img/poster/karoshi.jpg" alt="بوستر Karōshi" loading="lazy" decoding="async"><span class="bc-meta"><b>Karōshi</b><i>فبراير 2027</i></span></button><button class="bc" data-slug="narnia-magicians-nephew" data-yt="rUDxKRL2MPU" aria-label="Narnia: The Magician&#x27;s Nephew"><img src="img/poster/narnia-magicians-nephew.jpg" alt="بوستر Narnia: The Magician&#x27;s Nephew" loading="lazy" decoding="async"><span class="bc-meta"><b>Narnia: The Magician&#x27;s Nephew</b><i>12 فبراير 2027</i></span></button><button class="bc" data-slug="mayor-of-kingstown-s5" data-yt="DH3KVpOz_tw" aria-label="Mayor of Kingstown (Season 5)"><img src="img/poster/mayor-of-kingstown-s5.jpg" alt="بوستر Mayor of Kingstown (Season 5)" loading="lazy" decoding="async"><span class="bc-meta"><b>Mayor of Kingstown (Season 5)</b><i>15 يناير 2027</i></span></button><button class="bc" data-slug="how-to-train-your-dragon-2" data-yt="M34P44nuRRc" aria-label="How to Train Your Dragon 2"><img src="img/poster/how-to-train-your-dragon-2.jpg" alt="بوستر How to Train Your Dragon 2" loading="lazy" decoding="async"><span class="bc-meta"><b>How to Train Your Dragon 2</b><i>11 يونيو 2027</i></span></button><button class="bc" data-slug="einstein-cbs" data-yt="NVGCvOpCRdc" aria-label="Einstein"><img src="img/poster/einstein-cbs.jpg" alt="بوستر Einstein" loading="lazy" decoding="async"><span class="bc-meta"><b>Einstein</b><i>12 فبراير 2027</i></span></button><button class="bc" data-slug="sonic-the-hedgehog-4" data-yt="lbnbHkpQRPw" aria-label="Sonic the Hedgehog 4"><img src="img/poster/sonic-the-hedgehog-4.jpg" alt="بوستر Sonic the Hedgehog 4" loading="lazy" decoding="async"><span class="bc-meta"><b>Sonic the Hedgehog 4</b><i>19 مارس 2027</i></span></button><button class="bc" data-slug="tantara" data-yt="S-RAaQZHpws" aria-label="Tantara"><img src="img/poster/tantara.jpg" alt="بوستر Tantara" loading="lazy" decoding="async"><span class="bc-meta"><b>Tantara</b><i>11 ديسمبر 2026</i></span></button><button class="bc" data-slug="painter" data-yt="Dp2OqbNz9yQ" aria-label="Painter"><img src="img/poster/painter.jpg" alt="بوستر Painter" loading="lazy" decoding="async"><span class="bc-meta"><b>Painter</b><i>15 يناير 2027</i></span></button><button class="bc" data-slug="road-house-2" data-yt="TdtTf-A-GFY" aria-label="Road House 2"><img src="img/poster/road-house-2.jpg" alt="بوستر Road House 2" loading="lazy" decoding="async"><span class="bc-meta"><b>Road House 2</b><i>31 مارس 2027</i></span></button><button class="bc" data-slug="godzilla-x-kong-supernova" data-yt="7-H5jiGZeTM" aria-label="Godzilla x Kong: Supernova"><img src="img/poster/godzilla-x-kong-supernova.jpg" alt="بوستر Godzilla x Kong: Supernova" loading="lazy" decoding="async"><span class="bc-meta"><b>Godzilla x Kong: Supernova</b><i>26 مارس 2027</i></span></button><button class="bc" data-slug="panic-carefully" data-yt="sjLK-uc_axg" aria-label="Panic Carefully"><img src="img/poster/panic-carefully.jpg" alt="بوستر Panic Carefully" loading="lazy" decoding="async"><span class="bc-meta"><b>Panic Carefully</b><i>9 أبريل 2027</i></span></button><button class="bc" data-slug="spider-man-beyond-the-spider-verse" data-yt="XfoUcZpzOFg" aria-label="Spider-Man: Beyond the Spider-Verse"><img src="img/poster/spider-man-beyond-the-spider-verse.jpg" alt="بوستر Spider-Man: Beyond the Spider-Verse" loading="lazy" decoding="async"><span class="bc-meta"><b>Spider-Man: Beyond the Spider-Verse</b><i>18 يونيو 2027</i></span></button><button class="bc" data-slug="jo-bachay-hain-sang-samait-lo" data-yt="HGY8x0qy0aI" aria-label="Jo Bachay Hain Sang Samait Lo"><img src="img/poster/jo-bachay-hain-sang-samait-lo.jpg" alt="بوستر Jo Bachay Hain Sang Samait Lo" loading="lazy" decoding="async"><span class="bc-meta"><b>Jo Bachay Hain Sang Samait Lo</b><i>4 ديسمبر 2026</i></span></button><button class="bc" data-slug="the-take" data-yt="XR0zx5NUu-I" aria-label="The Take"><img src="img/poster/the-take.jpg" alt="بوستر The Take" loading="lazy" decoding="async"><span class="bc-meta"><b>The Take</b><i>15 يناير 2027</i></span></button><button class="bc" data-slug="voltron" data-yt="4nqSLB4iz8w" aria-label="Voltron"><img src="img/poster/voltron.jpg" alt="بوستر Voltron" loading="lazy" decoding="async"><span class="bc-meta"><b>Voltron</b><i>5 مايو 2027</i></span></button><button class="bc" data-slug="star-wars-starfighter" data-yt="-2--8j4JRcI" aria-label="Star Wars: Starfighter"><img src="img/poster/star-wars-starfighter.jpg" alt="بوستر Star Wars: Starfighter" loading="lazy" decoding="async"><span class="bc-meta"><b>Star Wars: Starfighter</b><i>28 مايو 2027</i></span></button><button class="bc" data-slug="remain" data-yt="Fso81Ypg9T4" aria-label="Remain"><img src="img/poster/remain.jpg" alt="بوستر Remain" loading="lazy" decoding="async"><span class="bc-meta"><b>Remain</b><i>5 فبراير 2027</i></span></button><button class="bc" data-slug="ice-age-boiling-point" data-yt="e67Qtn_3hkc" aria-label="Ice Age: Boiling Point"><img src="img/poster/ice-age-boiling-point.jpg" alt="بوستر Ice Age: Boiling Point" loading="lazy" decoding="async"><span class="bc-meta"><b>Ice Age: Boiling Point</b><i>5 فبراير 2027</i></span></button><button class="bc" data-slug="jumanji-open-world" data-yt="zhApeaHMvfs" aria-label="Jumanji: Open World"><img src="img/poster/jumanji-open-world.jpg" alt="بوستر Jumanji: Open World" loading="lazy" decoding="async"><span class="bc-meta"><b>Jumanji: Open World</b><i>25 ديسمبر 2026</i></span></button><button class="bc" data-slug="violent-night-2" data-yt="FmM2giDwLAE" aria-label="Violent Night 2"><img src="img/poster/violent-night-2.jpg" alt="بوستر Violent Night 2" loading="lazy" decoding="async"><span class="bc-meta"><b>Violent Night 2</b><i>4 ديسمبر 2026</i></span></button><button class="bc" data-slug="avengers-doomsday" data-yt="Wb8Tq_HD4E8" aria-label="Avengers: Doomsday"><img src="img/poster/avengers-doomsday.jpg" alt="بوستر Avengers: Doomsday" loading="lazy" decoding="async"><span class="bc-meta"><b>Avengers: Doomsday</b><i>18 ديسمبر 2026</i></span></button><button class="bc" data-slug="dune-part-three" data-yt="NdvqHc56lE0" aria-label="Dune: Part Three"><img src="img/poster/dune-part-three.jpg" alt="بوستر Dune: Part Three" loading="lazy" decoding="async"><span class="bc-meta"><b>Dune: Part Three</b><i>18 ديسمبر 2026</i></span></button>
+  </div></div>
+  <p class="band-hint">اسحب الشريط · اضغط على بوستر لمشاهدة التريلر</p>
+</header>
+
+<div class="strip"><div class="wrap strip-in">
+  <div><b>64</b>عنواناً</div>
+  <div><b>8</b>أقسام</div>
+  <div><b>59</b>تريلر رسمي</div>
+  <div><b>2</b>سينما ومسلسلات</div>
+</div></div>
+
+<section class="sec" id="now"><div class="wrap">
+  <div class="sec-head rv"><div><h2>في السينما الآن</h2><p>عرضت خلال الأسابيع الأخيرة. المواعيد والأقسام كما هي على شاشة.</p></div><span class="count">18 عنواناً</span></div>
+  <div class="filters rv">
+    <button class="chip on" data-f="الكل">الكل</button><button class="chip" data-f="أنيميشن">أنيميشن</button><button class="chip" data-f="هندي">هندي</button><button class="chip" data-f="هوليود">هوليود</button><button class="chip" data-f="أوروبي">أوروبي</button><button class="chip" data-f="كوري">كوري</button><button class="chip" data-f="باكستاني">باكستاني</button><button class="chip" data-f="عربي">عربي</button><button class="chip" data-f="تايلاندي">تايلاندي</button>
+    <label class="search"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.47 10.03l4.25 4.25 1.41-1.41-4.25-4.25A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg><input id="q" type="search" placeholder="ابحث عن فيلم أو مسلسل" aria-label="بحث"></label>
+  </div>
+  <div class="grid" id="grid">
+  <article class="card" data-cat="هندي" data-title="Adhure Hum Adhure Tum أدهوري هوم أدهوري توم">
+  <button class="card-hit" data-slug="adhure-hum-adhure-tum" data-yt="M2wxzsMf7Fw" aria-label="Adhure Hum Adhure Tum">
+    <span class="art"><img src="img/poster/adhure-hum-adhure-tum.jpg" alt="بوستر Adhure Hum Adhure Tum" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هندي</span>
+  </button>
+  <h3>Adhure Hum Adhure Tum</h3>
+  <p class="date">موعد العرض: 24 ديسمبر 2026</p>
+</article><article class="card" data-cat="هندي" data-title="O.M أو إم">
+  <button class="card-hit" data-slug="om-film" data-yt="3PApTacjRFk" aria-label="O.M">
+    <span class="art"><img src="img/poster/om-film.jpg" alt="بوستر O.M" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هندي</span>
+  </button>
+  <h3>O.M</h3>
+  <p class="date">موعد العرض: 18 ديسمبر 2026</p>
+</article><article class="card" data-cat="هندي" data-title="King كينغ">
+  <button class="card-hit" data-slug="king-srk" data-yt="ICA0FzFn1eE" aria-label="King">
+    <span class="art"><div class="typo"><span>هندي</span><b>King</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هندي</span>
+  </button>
+  <h3>King</h3>
+  <p class="date">موعد العرض: 24 ديسمبر 2026</p>
+</article><article class="card" data-cat="كوري" data-title="Tantara تانتارا">
+  <button class="card-hit" data-slug="tantara" data-yt="S-RAaQZHpws" aria-label="Tantara">
+    <span class="art"><img src="img/poster/tantara.jpg" alt="بوستر Tantara" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">كوري</span>
+  </button>
+  <h3>Tantara</h3>
+  <p class="date">موعد العرض: 11 ديسمبر 2026</p>
+</article><article class="card" data-cat="أوروبي" data-title="Proxies بروكسيز">
+  <button class="card-hit" data-slug="proxies" data-yt="drVqSxPSa6w" aria-label="Proxies">
+    <span class="art"><div class="typo"><span>أوروبي</span><b>Proxies</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">أوروبي</span>
+  </button>
+  <h3>Proxies</h3>
+  <p class="date">موعد العرض: 11 ديسمبر 2026</p>
+</article><article class="card" data-cat="أوروبي" data-title="Permafrost بيرمافروست">
+  <button class="card-hit" data-slug="permafrost" data-yt="G18Dztgn81c" aria-label="Permafrost">
+    <span class="art"><div class="typo"><span>أوروبي</span><b>Permafrost</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">أوروبي</span>
+  </button>
+  <h3>Permafrost</h3>
+  <p class="date">موعد العرض: 10 ديسمبر 2026</p>
+</article><article class="card" data-cat="أنيميشن" data-title="Sing: Holiday Dance-Off سينغ">
+  <button class="card-hit" data-slug="sing-holiday-dance-off" data-yt="oY0enudBnTs" aria-label="Sing: Holiday Dance-Off">
+    <span class="art"><div class="typo"><span>أنيميشن</span><b>Sing: Holiday Dance-Off</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">أنيميشن</span>
+  </button>
+  <h3>Sing: Holiday Dance-Off</h3>
+  <p class="date">موعد العرض: 9 ديسمبر 2026</p>
+</article><article class="card" data-cat="هوليود" data-title="Harry Potter (HBO Season 1) هاري بوتر">
+  <button class="card-hit" data-slug="harry-potter-hbo-season-1" data-yt="5wUzpKCAD6k" aria-label="Harry Potter (HBO Season 1)">
+    <span class="art"><div class="typo"><span>هوليود</span><b>Harry Potter (HBO Season 1)</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هوليود</span>
+  </button>
+  <h3>Harry Potter (HBO Season 1)</h3>
+  <p class="date">موعد العرض: 25 ديسمبر 2026</p>
+</article><article class="card" data-cat="هندي" data-title="O Saathi Re أو ساثي ري">
+  <button class="card-hit" data-slug="o-saathi-re" data-yt="ONcwarkfq90" aria-label="O Saathi Re">
+    <span class="art"><div class="typo"><span>هندي</span><b>O Saathi Re</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هندي</span>
+  </button>
+  <h3>O Saathi Re</h3>
+  <p class="date">موعد العرض: 4 ديسمبر 2026</p>
+</article><article class="card" data-cat="باكستاني" data-title="Jo Bachay Hain Sang Samait Lo جو باتشاي هين سانغ سمايت لو">
+  <button class="card-hit" data-slug="jo-bachay-hain-sang-samait-lo" data-yt="HGY8x0qy0aI" aria-label="Jo Bachay Hain Sang Samait Lo">
+    <span class="art"><img src="img/poster/jo-bachay-hain-sang-samait-lo.jpg" alt="بوستر Jo Bachay Hain Sang Samait Lo" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">باكستاني</span>
+  </button>
+  <h3>Jo Bachay Hain Sang Samait Lo</h3>
+  <p class="date">موعد العرض: 4 ديسمبر 2026</p>
+</article><article class="card" data-cat="هوليود" data-title="Emily in Paris: Season 6 إميلي في باريس">
+  <button class="card-hit" data-slug="emily-in-paris-season-6" data-yt="1pYYKv9bjLs" aria-label="Emily in Paris: Season 6">
+    <span class="art"><div class="typo"><span>هوليود</span><b>Emily in Paris: Season 6</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هوليود</span>
+  </button>
+  <h3>Emily in Paris: Season 6</h3>
+  <p class="date">موعد العرض: 24 ديسمبر 2026</p>
+</article><article class="card" data-cat="هوليود" data-title="Jumanji: Open World جومانجي">
+  <button class="card-hit" data-slug="jumanji-open-world" data-yt="zhApeaHMvfs" aria-label="Jumanji: Open World">
+    <span class="art"><img src="img/poster/jumanji-open-world.jpg" alt="بوستر Jumanji: Open World" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هوليود</span>
+  </button>
+  <h3>Jumanji: Open World</h3>
+  <p class="date">موعد العرض: 25 ديسمبر 2026</p>
+</article><article class="card" data-cat="هوليود" data-title="Violent Night 2 فايلنت نايت 2">
+  <button class="card-hit" data-slug="violent-night-2" data-yt="FmM2giDwLAE" aria-label="Violent Night 2">
+    <span class="art"><img src="img/poster/violent-night-2.jpg" alt="بوستر Violent Night 2" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هوليود</span>
+  </button>
+  <h3>Violent Night 2</h3>
+  <p class="date">موعد العرض: 4 ديسمبر 2026</p>
+</article><article class="card" data-cat="كوري" data-title="Mission: Cross 2 مهمة كروس 2">
+  <button class="card-hit" data-slug="mission-cross-2" data-yt="VZ7k_XUDTpM" aria-label="Mission: Cross 2">
+    <span class="art"><div class="typo"><span>كوري</span><b>Mission: Cross 2</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">كوري</span>
+  </button>
+  <h3>Mission: Cross 2</h3>
+  <p class="date">موعد العرض: 25 ديسمبر 2026</p>
+</article><article class="card" data-cat="عربي" data-title="النفس المطمئنة Obsess">
+  <button class="card-hit" data-slug="alnafs-almutmainna" data-yt="xo0g9Y5syCE" aria-label="النفس المطمئنة">
+    <span class="art"><div class="typo"><span>عربي</span><b>النفس المطمئنة</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">عربي</span>
+  </button>
+  <h3>النفس المطمئنة</h3>
+  <p class="date">معروض منذ: 30 أكتوبر 2026 على نتفليكس</p>
+</article><article class="card" data-cat="تايلاندي" data-title="Empress of Flames إمبراطورة اللهب">
+  <button class="card-hit" data-slug="empress-of-flames" data-yt="" aria-label="Empress of Flames">
+    <span class="art"><div class="typo"><span>تايلاندي</span><b>Empress of Flames</b><i>شاشة</i></div></span>
+    <span class="tag">تايلاندي</span>
+  </button>
+  <h3>Empress of Flames</h3>
+  <p class="date">موعد العرض: 3 ديسمبر 2026</p>
+</article><article class="card" data-cat="هوليود" data-title="Avengers: Doomsday أفنجرز دومزداي">
+  <button class="card-hit" data-slug="avengers-doomsday" data-yt="Wb8Tq_HD4E8" aria-label="Avengers: Doomsday">
+    <span class="art"><img src="img/poster/avengers-doomsday.jpg" alt="بوستر Avengers: Doomsday" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هوليود</span>
+  </button>
+  <h3>Avengers: Doomsday</h3>
+  <p class="date">موعد العرض: 18 ديسمبر 2026</p>
+</article><article class="card" data-cat="هوليود" data-title="Dune: Part Three دون الجزء الثالث">
+  <button class="card-hit" data-slug="dune-part-three" data-yt="NdvqHc56lE0" aria-label="Dune: Part Three">
+    <span class="art"><img src="img/poster/dune-part-three.jpg" alt="بوستر Dune: Part Three" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="tag">هوليود</span>
+  </button>
+  <h3>Dune: Part Three</h3>
+  <p class="date">موعد العرض: 18 ديسمبر 2026</p>
+</article>
+  </div>
+</div></section>
+
+<section class="sec" id="soon"><div class="wrap">
+  <div class="sec-head rv"><div><h2>قادم في 2027</h2><p>46 عنواناً بمواعيدها، الأقرب أولاً.</p></div><span class="count">مرتبة حسب موعد العرض</span></div>
+  <div class="rail rv">
+  <button class="up" data-slug="doctor-foster-season-3" data-yt=""><span class="up-art"><img src="img/poster/doctor-foster-season-3.jpg" alt="بوستر Doctor Foster (Series 3)" loading="lazy" decoding="async"></span><span class="up-txt"><b>Doctor Foster (Series 3)</b><i>1 يناير 2027</i></span></button><button class="up" data-slug="the-twin" data-yt="OCdw-QVXUbU"><span class="up-art"><div class="typo small"><b>The Twin</b></div></span><span class="up-txt"><b>The Twin</b><i>1 يناير 2027</i></span></button><button class="up" data-slug="sekiro-no-defeat" data-yt="9uAqB6fFYIk"><span class="up-art"><img src="img/poster/sekiro-no-defeat.jpg" alt="بوستر Sekiro: No Defeat" loading="lazy" decoding="async"></span><span class="up-txt"><b>Sekiro: No Defeat</b><i>6 يناير 2027</i></span></button><button class="up" data-slug="the-rookie-season-9" data-yt="p4SjKIOs9-Q"><span class="up-art"><div class="typo small"><b>The Rookie (Season 9)</b></div></span><span class="up-txt"><b>The Rookie (Season 9)</b><i>6 يناير 2027</i></span></button><button class="up" data-slug="the-pitt-season-3" data-yt="uGHNo4WRhe8"><span class="up-art"><div class="typo small"><b>The Pitt (Season 3)</b></div></span><span class="up-txt"><b>The Pitt (Season 3)</b><i>7 يناير 2027</i></span></button><button class="up" data-slug="baawri" data-yt="hJy8XoK2ZBY"><span class="up-art"><img src="img/poster/baawri.jpg" alt="بوستر Baawri" loading="lazy" decoding="async"></span><span class="up-txt"><b>Baawri</b><i>8 يناير 2027</i></span></button><button class="up" data-slug="one-punch-man-s3-part-2" data-yt="MgUMIkH0Nr0"><span class="up-art"><div class="typo small"><b>One-Punch Man (Season 3, Part 2)</b></div></span><span class="up-txt"><b>One-Punch Man (Season 3, Part 2)</b><i>9 يناير 2027</i></span></button><button class="up" data-slug="mayor-of-kingstown-s5" data-yt="DH3KVpOz_tw"><span class="up-art"><img src="img/poster/mayor-of-kingstown-s5.jpg" alt="بوستر Mayor of Kingstown (Season 5)" loading="lazy" decoding="async"></span><span class="up-txt"><b>Mayor of Kingstown (Season 5)</b><i>15 يناير 2027</i></span></button><button class="up" data-slug="painter" data-yt="Dp2OqbNz9yQ"><span class="up-art"><img src="img/poster/painter.jpg" alt="بوستر Painter" loading="lazy" decoding="async"></span><span class="up-txt"><b>Painter</b><i>15 يناير 2027</i></span></button><button class="up" data-slug="river" data-yt="ox8lEnsxDag"><span class="up-art"><div class="typo small"><b>River</b></div></span><span class="up-txt"><b>River</b><i>15 يناير 2027</i></span></button><button class="up" data-slug="the-take" data-yt="XR0zx5NUu-I"><span class="up-art"><img src="img/poster/the-take.jpg" alt="بوستر The Take" loading="lazy" decoding="async"></span><span class="up-txt"><b>The Take</b><i>15 يناير 2027</i></span></button><button class="up" data-slug="bloodaxe" data-yt="I2jOaPqMZkg"><span class="up-art"><div class="typo small"><b>Bloodaxe</b></div></span><span class="up-txt"><b>Bloodaxe</b><i>20 يناير 2027</i></span></button><button class="up" data-slug="love-and-war" data-yt="Tu2Akm0mWTM"><span class="up-art"><div class="typo small"><b>Love &amp; War</b></div></span><span class="up-txt"><b>Love &amp; War</b><i>21 يناير 2027</i></span></button><button class="up" data-slug="matlock-season-3" data-yt="gz7HZDApUtk"><span class="up-art"><div class="typo small"><b>Matlock (Season 3)</b></div></span><span class="up-txt"><b>Matlock (Season 3)</b><i>21 يناير 2027</i></span></button><button class="up" data-slug="karoshi" data-yt="kFaq56Xp_Z8"><span class="up-art"><img src="img/poster/karoshi.jpg" alt="بوستر Karōshi" loading="lazy" decoding="async"></span><span class="up-txt"><b>Karōshi</b><i>فبراير 2027</i></span></button><button class="up" data-slug="ice-age-boiling-point" data-yt="e67Qtn_3hkc"><span class="up-art"><img src="img/poster/ice-age-boiling-point.jpg" alt="بوستر Ice Age: Boiling Point" loading="lazy" decoding="async"></span><span class="up-txt"><b>Ice Age: Boiling Point</b><i>5 فبراير 2027</i></span></button><button class="up" data-slug="remain" data-yt="Fso81Ypg9T4"><span class="up-art"><img src="img/poster/remain.jpg" alt="بوستر Remain" loading="lazy" decoding="async"></span><span class="up-txt"><b>Remain</b><i>5 فبراير 2027</i></span></button><button class="up" data-slug="ghost-end-of-night" data-yt=""><span class="up-art"><div class="typo small"><b>ghost – end of night</b></div></span><span class="up-txt"><b>ghost – end of night</b><i>11 فبراير 2027</i></span></button><button class="up" data-slug="einstein-cbs" data-yt="NVGCvOpCRdc"><span class="up-art"><img src="img/poster/einstein-cbs.jpg" alt="بوستر Einstein" loading="lazy" decoding="async"></span><span class="up-txt"><b>Einstein</b><i>12 فبراير 2027</i></span></button><button class="up" data-slug="narnia-magicians-nephew" data-yt="rUDxKRL2MPU"><span class="up-art"><img src="img/poster/narnia-magicians-nephew.jpg" alt="بوستر Narnia: The Magician&#x27;s Nephew" loading="lazy" decoding="async"></span><span class="up-txt"><b>Narnia: The Magician&#x27;s Nephew</b><i>12 فبراير 2027</i></span></button><button class="up" data-slug="ramadan-2027-egypt" data-yt=""><span class="up-art"><div class="typo small"><b>مسلسلات رمضان 2027 المصرية</b></div></span><span class="up-txt"><b>مسلسلات رمضان 2027 المصرية</b><i>موسم رمضان 2027</i></span></button><button class="up" data-slug="oswald" data-yt="RUEoBAXjhls"><span class="up-art"><div class="typo small"><b>Oswald</b></div></span><span class="up-txt"><b>Oswald</b><i>17 فبراير 2027</i></span></button><button class="up" data-slug="vought-rising" data-yt="TAGL8r0Ywic"><span class="up-art"><div class="typo small"><b>Vought Rising</b></div></span><span class="up-txt"><b>Vought Rising</b><i>3 مارس 2027</i></span></button><button class="up" data-slug="code-geass-star-chaser-aspal" data-yt="G9pJfW749sQ"><span class="up-art"><div class="typo small"><b>Code Geass: Star Chaser Aspal</b></div></span><span class="up-txt"><b>Code Geass: Star Chaser Aspal</b><i>5 مارس 2027</i></span></button><button class="up" data-slug="sonic-the-hedgehog-4" data-yt="lbnbHkpQRPw"><span class="up-art"><img src="img/poster/sonic-the-hedgehog-4.jpg" alt="بوستر Sonic the Hedgehog 4" loading="lazy" decoding="async"></span><span class="up-txt"><b>Sonic the Hedgehog 4</b><i>19 مارس 2027</i></span></button><button class="up" data-slug="godzilla-x-kong-supernova" data-yt="7-H5jiGZeTM"><span class="up-art"><img src="img/poster/godzilla-x-kong-supernova.jpg" alt="بوستر Godzilla x Kong: Supernova" loading="lazy" decoding="async"></span><span class="up-txt"><b>Godzilla x Kong: Supernova</b><i>26 مارس 2027</i></span></button><button class="up" data-slug="road-house-2" data-yt="TdtTf-A-GFY"><span class="up-art"><img src="img/poster/road-house-2.jpg" alt="بوستر Road House 2" loading="lazy" decoding="async"></span><span class="up-txt"><b>Road House 2</b><i>31 مارس 2027</i></span></button><button class="up" data-slug="gundam-rg-xarx-zero" data-yt="kG4Yq2kWhpY"><span class="up-art"><div class="typo small"><b>Mobile Suit Gundam RG Xarx-Zero</b></div></span><span class="up-txt"><b>Mobile Suit Gundam RG Xarx-Zero</b><i>أبريل 2027</i></span></button><button class="up" data-slug="play-house" data-yt="BebPcLANCgg"><span class="up-art"><img src="img/poster/play-house.jpg" alt="بوستر Play House" loading="lazy" decoding="async"></span><span class="up-txt"><b>Play House</b><i>2 أبريل 2027</i></span></button><button class="up" data-slug="kagurabachi" data-yt="h3oz5l1aq2I"><span class="up-art"><div class="typo small"><b>Kagurabachi</b></div></span><span class="up-txt"><b>Kagurabachi</b><i>3 أبريل 2027</i></span></button><button class="up" data-slug="panic-carefully" data-yt="sjLK-uc_axg"><span class="up-art"><img src="img/poster/panic-carefully.jpg" alt="بوستر Panic Carefully" loading="lazy" decoding="async"></span><span class="up-txt"><b>Panic Carefully</b><i>9 أبريل 2027</i></span></button><button class="up" data-slug="not-alone" data-yt="XP4GCk7IcuY"><span class="up-art"><img src="img/poster/not-alone.jpg" alt="بوستر Not Alone" loading="lazy" decoding="async"></span><span class="up-txt"><b>Not Alone</b><i>16 أبريل 2027</i></span></button><button class="up" data-slug="legend-of-zelda-movie" data-yt="nij2SeF120M"><span class="up-art"><img src="img/poster/legend-of-zelda-movie.jpg" alt="بوستر The Legend of Zelda" loading="lazy" decoding="async"></span><span class="up-txt"><b>The Legend of Zelda</b><i>30 أبريل 2027</i></span></button><button class="up" data-slug="voltron" data-yt="4nqSLB4iz8w"><span class="up-art"><img src="img/poster/voltron.jpg" alt="بوستر Voltron" loading="lazy" decoding="async"></span><span class="up-txt"><b>Voltron</b><i>5 مايو 2027</i></span></button><button class="up" data-slug="anything-but-ghosts" data-yt="4uzj1c_PFMM"><span class="up-art"><img src="img/poster/anything-but-ghosts.jpg" alt="بوستر Anything but Ghosts" loading="lazy" decoding="async"></span><span class="up-txt"><b>Anything but Ghosts</b><i>7 مايو 2027</i></span></button><button class="up" data-slug="bridgerton-season-5" data-yt="ovCGEfTqDdo"><span class="up-art"><img src="img/poster/bridgerton-season-5.jpg" alt="بوستر Bridgerton (Season 5)" loading="lazy" decoding="async"></span><span class="up-txt"><b>Bridgerton (Season 5)</b><i>13 مايو 2027</i></span></button><button class="up" data-slug="monster-salman-khan" data-yt="GYgYqnsIUnU"><span class="up-art"><img src="img/poster/monster-salman-khan.jpg" alt="بوستر Monster" loading="lazy" decoding="async"></span><span class="up-txt"><b>Monster</b><i>27 مايو 2027</i></span></button><button class="up" data-slug="star-wars-starfighter" data-yt="-2--8j4JRcI"><span class="up-art"><img src="img/poster/star-wars-starfighter.jpg" alt="بوستر Star Wars: Starfighter" loading="lazy" decoding="async"></span><span class="up-txt"><b>Star Wars: Starfighter</b><i>28 مايو 2027</i></span></button><button class="up" data-slug="how-to-train-your-dragon-2" data-yt="M34P44nuRRc"><span class="up-art"><img src="img/poster/how-to-train-your-dragon-2.jpg" alt="بوستر How to Train Your Dragon 2" loading="lazy" decoding="async"></span><span class="up-txt"><b>How to Train Your Dragon 2</b><i>11 يونيو 2027</i></span></button><button class="up" data-slug="spider-man-beyond-the-spider-verse" data-yt="XfoUcZpzOFg"><span class="up-art"><img src="img/poster/spider-man-beyond-the-spider-verse.jpg" alt="بوستر Spider-Man: Beyond the Spider-Verse" loading="lazy" decoding="async"></span><span class="up-txt"><b>Spider-Man: Beyond the Spider-Verse</b><i>18 يونيو 2027</i></span></button><button class="up" data-slug="chainsaw-man-assassins-arc" data-yt="FN42T38Ok4k"><span class="up-art"><div class="typo small"><b>Chainsaw Man – Assassins Arc</b></div></span><span class="up-txt"><b>Chainsaw Man – Assassins Arc</b><i>صيف 2027</i></span></button><button class="up" data-slug="fallout-season-3" data-yt="qw-dMjc7qKw"><span class="up-art"><div class="typo small"><b>Fallout (Season 3)</b></div></span><span class="up-txt"><b>Fallout (Season 3)</b><i>صيف 2027</i></span></button><button class="up" data-slug="farqat-almawt" data-yt=""><span class="up-art"><div class="typo small"><b>فرقة الموت</b></div></span><span class="up-txt"><b>فرقة الموت</b><i>صيف 2027</i></span></button><button class="up" data-slug="one-piece-film-god-valley" data-yt="civowa4OAF8"><span class="up-art"><div class="typo small"><b>One Piece Film: God Valley</b></div></span><span class="up-txt"><b>One Piece Film: God Valley</b><i>6 أغسطس 2027</i></span></button><button class="up" data-slug="the-koreans" data-yt="oNHV0jcMLvI"><span class="up-art"><div class="typo small"><b>The Koreans</b></div></span><span class="up-txt"><b>The Koreans</b><i>أواخر 2027</i></span></button><button class="up" data-slug="lotr-hunt-for-gollum" data-yt="xzusELQ8lJU"><span class="up-art"><div class="typo small"><b>The Lord of the Rings: The Hunt for Gollum</b></div></span><span class="up-txt"><b>The Lord of the Rings: The Hunt for Gollum</b><i>17 ديسمبر 2027</i></span></button>
+  </div>
+</div></section>
+
+<section class="sec" id="tr"><div class="wrap">
+  <div class="sec-head rv"><div><h2>تريلرات رسمية</h2><p>من قنوات الاستوديوهات نفسها. بلا تسريبات ولا إعادة رفع.</p></div><span class="count">تشغيل داخل الصفحة</span></div>
+  <div class="tgrid rv">
+  <button class="tc" data-slug="legend-of-zelda-movie" data-yt="nij2SeF120M"><img src="img/still/legend-of-zelda-movie.jpg" alt="لقطة من تريلر The Legend of Zelda" loading="lazy" decoding="async"><span class="tc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tc-txt"><i>تريلر رسمي</i><b>The Legend of Zelda</b></span></button><button class="tc" data-slug="the-pitt-season-3" data-yt="uGHNo4WRhe8"><img src="img/still/the-pitt-season-3.jpg" alt="لقطة من تريلر The Pitt (Season 3)" loading="lazy" decoding="async"><span class="tc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tc-txt"><i>تريلر رسمي</i><b>The Pitt (Season 3)</b></span></button><button class="tc" data-slug="spider-man-beyond-the-spider-verse" data-yt="XfoUcZpzOFg"><img src="img/still/spider-man-beyond-the-spider-verse.jpg" alt="لقطة من تريلر Spider-Man: Beyond the Spider-Verse" loading="lazy" decoding="async"><span class="tc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tc-txt"><i>تريلر رسمي</i><b>Spider-Man: Beyond the Spider-Verse</b></span></button><button class="tc" data-slug="jumanji-open-world" data-yt="zhApeaHMvfs"><img src="img/still/jumanji-open-world.jpg" alt="لقطة من تريلر Jumanji: Open World" loading="lazy" decoding="async"><span class="tc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tc-txt"><i>تريلر رسمي</i><b>Jumanji: Open World</b></span></button><button class="tc" data-slug="avengers-doomsday" data-yt="Wb8Tq_HD4E8"><img src="img/still/avengers-doomsday.jpg" alt="لقطة من تريلر Avengers: Doomsday" loading="lazy" decoding="async"><span class="tc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tc-txt"><i>تريلر رسمي</i><b>Avengers: Doomsday</b></span></button><button class="tc" data-slug="dune-part-three" data-yt="NdvqHc56lE0"><img src="img/still/dune-part-three.jpg" alt="لقطة من تريلر Dune: Part Three" loading="lazy" decoding="async"><span class="tc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tc-txt"><i>تريلر رسمي</i><b>Dune: Part Three</b></span></button>
+  </div>
+</div></section>
+
+<footer><div class="wrap fgrid">
+  <div>
+    <div class="fbrand">شاشة<span>.</span></div>
+    <p class="fmeta" style="margin:10px 0 0">أخبار ومراجعات الأفلام والمسلسلات، بتريلرات رسمية فقط.</p>
+  </div>
+  <div class="fmeta">
+    هذه معاينة تصميم غير رسمية، غير مرتبطة بالموقع المنشور. المحتوى والمواعيد مأخوذة من <a href="https://shasha-cinema.pages.dev/">shasha-cinema.pages.dev</a>.<br>
+    البوسترات: ويكيبيديا (استخدام تعريفي) · صور التريلرات: القنوات الرسمية على يوتيوب.
+  </div>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="مشغل التريلر">
+  <div class="lb-in">
+    <div class="lb-frame" id="lbframe"></div>
+    <div class="lb-bar"><div><b id="lbt"></b><i id="lbd"></i></div><button class="lb-close" id="lbx">إغلاق</button></div>
+  </div>
+</div>
+
+<script>
+const DATA={"one-punch-man-s3-part-2": {"t": "One-Punch Man (Season 3, Part 2)", "yt": "MgUMIkH0Nr0", "d": "موعد العرض: 9 يناير 2027", "tag": "أنيميشن"}, "baawri": {"t": "Baawri", "yt": "hJy8XoK2ZBY", "d": "موعد العرض: 8 يناير 2027", "tag": "هندي"}, "monster-salman-khan": {"t": "Monster", "yt": "GYgYqnsIUnU", "d": "موعد العرض: 27 مايو 2027", "tag": "هندي"}, "gundam-rg-xarx-zero": {"t": "Mobile Suit Gundam RG Xarx-Zero", "yt": "kG4Yq2kWhpY", "d": "موعد العرض: أبريل 2027", "tag": "أنيميشن"}, "bridgerton-season-5": {"t": "Bridgerton (Season 5)", "yt": "ovCGEfTqDdo", "d": "موعد العرض: 13 مايو 2027", "tag": "هوليود"}, "oswald": {"t": "Oswald", "yt": "RUEoBAXjhls", "d": "موعد العرض: 17 فبراير 2027", "tag": "أنيميشن"}, "ghost-end-of-night": {"t": "ghost – end of night", "yt": "", "d": "موعد العرض: 11 فبراير 2027", "tag": "أنيميشن"}, "doctor-foster-season-3": {"t": "Doctor Foster (Series 3)", "yt": "", "d": "موعد العرض: 1 يناير 2027", "tag": "أوروبي"}, "sekiro-no-defeat": {"t": "Sekiro: No Defeat", "yt": "9uAqB6fFYIk", "d": "موعد العرض: 6 يناير 2027", "tag": "أنيميشن"}, "anything-but-ghosts": {"t": "Anything but Ghosts", "yt": "4uzj1c_PFMM", "d": "موعد العرض: 7 مايو 2027", "tag": "هوليود"}, "legend-of-zelda-movie": {"t": "The Legend of Zelda", "yt": "nij2SeF120M", "d": "موعد العرض: 30 أبريل 2027", "tag": "هوليود"}, "the-koreans": {"t": "The Koreans", "yt": "oNHV0jcMLvI", "d": "موعد العرض: أواخر 2027", "tag": "كوري"}, "not-alone": {"t": "Not Alone", "yt": "XP4GCk7IcuY", "d": "موعد العرض: 16 أبريل 2027", "tag": "أنيميشن"}, "the-pitt-season-3": {"t": "The Pitt (Season 3)", "yt": "uGHNo4WRhe8", "d": "موعد العرض: 7 يناير 2027", "tag": "هوليود"}, "chainsaw-man-assassins-arc": {"t": "Chainsaw Man – Assassins Arc", "yt": "FN42T38Ok4k", "d": "موعد العرض: صيف 2027", "tag": "أنيميشن"}, "matlock-season-3": {"t": "Matlock (Season 3)", "yt": "gz7HZDApUtk", "d": "موعد العرض: 21 يناير 2027", "tag": "هوليود"}, "one-piece-film-god-valley": {"t": "One Piece Film: God Valley", "yt": "civowa4OAF8", "d": "موعد العرض: 6 أغسطس 2027", "tag": "أنيميشن"}, "play-house": {"t": "Play House", "yt": "BebPcLANCgg", "d": "موعد العرض: 2 أبريل 2027", "tag": "هوليود"}, "adhure-hum-adhure-tum": {"t": "Adhure Hum Adhure Tum", "yt": "M2wxzsMf7Fw", "d": "موعد العرض: 24 ديسمبر 2026", "tag": "هندي"}, "kagurabachi": {"t": "Kagurabachi", "yt": "h3oz5l1aq2I", "d": "موعد العرض: 3 أبريل 2027", "tag": "أنيميشن"}, "om-film": {"t": "O.M", "yt": "3PApTacjRFk", "d": "موعد العرض: 18 ديسمبر 2026", "tag": "هندي"}, "karoshi": {"t": "Karōshi", "yt": "kFaq56Xp_Z8", "d": "موعد العرض: فبراير 2027", "tag": "هوليود"}, "code-geass-star-chaser-aspal": {"t": "Code Geass: Star Chaser Aspal", "yt": "G9pJfW749sQ", "d": "موعد العرض: 5 مارس 2027", "tag": "أنيميشن"}, "the-rookie-season-9": {"t": "The Rookie (Season 9)", "yt": "p4SjKIOs9-Q", "d": "موعد العرض: 6 يناير 2027", "tag": "هوليود"}, "narnia-magicians-nephew": {"t": "Narnia: The Magician's Nephew", "yt": "rUDxKRL2MPU", "d": "موعد العرض: 12 فبراير 2027", "tag": "هوليود"}, "mayor-of-kingstown-s5": {"t": "Mayor of Kingstown (Season 5)", "yt": "DH3KVpOz_tw", "d": "موعد العرض: 15 يناير 2027", "tag": "هوليود"}, "king-srk": {"t": "King", "yt": "ICA0FzFn1eE", "d": "موعد العرض: 24 ديسمبر 2026", "tag": "هندي"}, "lotr-hunt-for-gollum": {"t": "The Lord of the Rings: The Hunt for Gollum", "yt": "xzusELQ8lJU", "d": "موعد العرض: 17 ديسمبر 2027", "tag": "هوليود"}, "how-to-train-your-dragon-2": {"t": "How to Train Your Dragon 2", "yt": "M34P44nuRRc", "d": "موعد العرض: 11 يونيو 2027", "tag": "هوليود"}, "bloodaxe": {"t": "Bloodaxe", "yt": "I2jOaPqMZkg", "d": "موعد العرض: 20 يناير 2027", "tag": "هوليود"}, "einstein-cbs": {"t": "Einstein", "yt": "NVGCvOpCRdc", "d": "موعد العرض: 12 فبراير 2027", "tag": "هوليود"}, "sonic-the-hedgehog-4": {"t": "Sonic the Hedgehog 4", "yt": "lbnbHkpQRPw", "d": "موعد العرض: 19 مارس 2027", "tag": "هوليود"}, "fallout-season-3": {"t": "Fallout (Season 3)", "yt": "qw-dMjc7qKw", "d": "موعد العرض: صيف 2027", "tag": "هوليود"}, "tantara": {"t": "Tantara", "yt": "S-RAaQZHpws", "d": "موعد العرض: 11 ديسمبر 2026", "tag": "كوري"}, "proxies": {"t": "Proxies", "yt": "drVqSxPSa6w", "d": "موعد العرض: 11 ديسمبر 2026", "tag": "أوروبي"}, "love-and-war": {"t": "Love & War", "yt": "Tu2Akm0mWTM", "d": "موعد العرض: 21 يناير 2027", "tag": "هندي"}, "permafrost": {"t": "Permafrost", "yt": "G18Dztgn81c", "d": "موعد العرض: 10 ديسمبر 2026", "tag": "أوروبي"}, "painter": {"t": "Painter", "yt": "Dp2OqbNz9yQ", "d": "موعد العرض: 15 يناير 2027", "tag": "هوليود"}, "road-house-2": {"t": "Road House 2", "yt": "TdtTf-A-GFY", "d": "موعد العرض: 31 مارس 2027", "tag": "هوليود"}, "godzilla-x-kong-supernova": {"t": "Godzilla x Kong: Supernova", "yt": "7-H5jiGZeTM", "d": "موعد العرض: 26 مارس 2027", "tag": "هوليود"}, "sing-holiday-dance-off": {"t": "Sing: Holiday Dance-Off", "yt": "oY0enudBnTs", "d": "موعد العرض: 9 ديسمبر 2026", "tag": "أنيميشن"}, "harry-potter-hbo-season-1": {"t": "Harry Potter (HBO Season 1)", "yt": "5wUzpKCAD6k", "d": "موعد العرض: 25 ديسمبر 2026", "tag": "هوليود"}, "the-twin": {"t": "The Twin", "yt": "OCdw-QVXUbU", "d": "موعد العرض: 1 يناير 2027", "tag": "هوليود"}, "vought-rising": {"t": "Vought Rising", "yt": "TAGL8r0Ywic", "d": "موعد العرض: 3 مارس 2027", "tag": "هوليود"}, "panic-carefully": {"t": "Panic Carefully", "yt": "sjLK-uc_axg", "d": "موعد العرض: 9 أبريل 2027", "tag": "هوليود"}, "spider-man-beyond-the-spider-verse": {"t": "Spider-Man: Beyond the Spider-Verse", "yt": "XfoUcZpzOFg", "d": "موعد العرض: 18 يونيو 2027", "tag": "هوليود"}, "o-saathi-re": {"t": "O Saathi Re", "yt": "ONcwarkfq90", "d": "موعد العرض: 4 ديسمبر 2026", "tag": "هندي"}, "jo-bachay-hain-sang-samait-lo": {"t": "Jo Bachay Hain Sang Samait Lo", "yt": "HGY8x0qy0aI", "d": "موعد العرض: 4 ديسمبر 2026", "tag": "باكستاني"}, "emily-in-paris-season-6": {"t": "Emily in Paris: Season 6", "yt": "1pYYKv9bjLs", "d": "موعد العرض: 24 ديسمبر 2026", "tag": "هوليود"}, "the-take": {"t": "The Take", "yt": "XR0zx5NUu-I", "d": "موعد العرض: 15 يناير 2027", "tag": "هوليود"}, "voltron": {"t": "Voltron", "yt": "4nqSLB4iz8w", "d": "موعد العرض: 5 مايو 2027", "tag": "هوليود"}, "star-wars-starfighter": {"t": "Star Wars: Starfighter", "yt": "-2--8j4JRcI", "d": "موعد العرض: 28 مايو 2027", "tag": "هوليود"}, "farqat-almawt": {"t": "فرقة الموت", "yt": "", "d": "موعد العرض: صيف 2027", "tag": "عربي"}, "remain": {"t": "Remain", "yt": "Fso81Ypg9T4", "d": "موعد العرض: 5 فبراير 2027", "tag": "هوليود"}, "river": {"t": "River", "yt": "ox8lEnsxDag", "d": "موعد العرض: 15 يناير 2027", "tag": "هوليود"}, "ice-age-boiling-point": {"t": "Ice Age: Boiling Point", "yt": "e67Qtn_3hkc", "d": "موعد العرض: 5 فبراير 2027", "tag": "أنيميشن"}, "jumanji-open-world": {"t": "Jumanji: Open World", "yt": "zhApeaHMvfs", "d": "موعد العرض: 25 ديسمبر 2026", "tag": "هوليود"}, "violent-night-2": {"t": "Violent Night 2", "yt": "FmM2giDwLAE", "d": "موعد العرض: 4 ديسمبر 2026", "tag": "هوليود"}, "mission-cross-2": {"t": "Mission: Cross 2", "yt": "VZ7k_XUDTpM", "d": "موعد العرض: 25 ديسمبر 2026", "tag": "كوري"}, "alnafs-almutmainna": {"t": "النفس المطمئنة", "yt": "xo0g9Y5syCE", "d": "معروض منذ: 30 أكتوبر 2026 على نتفليكس", "tag": "عربي"}, "ramadan-2027-egypt": {"t": "مسلسلات رمضان 2027 المصرية", "yt": "", "d": "موعد العرض: موسم رمضان 2027", "tag": "عربي"}, "empress-of-flames": {"t": "Empress of Flames", "yt": "", "d": "موعد العرض: 3 ديسمبر 2026", "tag": "تايلاندي"}, "avengers-doomsday": {"t": "Avengers: Doomsday", "yt": "Wb8Tq_HD4E8", "d": "موعد العرض: 18 ديسمبر 2026", "tag": "هوليود"}, "dune-part-three": {"t": "Dune: Part Three", "yt": "NdvqHc56lE0", "d": "موعد العرض: 18 ديسمبر 2026", "tag": "هوليود"}};
+const band=document.getElementById('band'), inner=document.getElementById('bandin'), cards=[...inner.children];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pos=0, vel=0, drag=null, last=0, W=0, CW=0, loopW=0;
+function measure(){W=band.clientWidth;CW=cards[0].getBoundingClientRect().width+18;loopW=CW*cards.length;}
+measure();addEventListener('resize',measure);
+cards.forEach((c,i)=>c.dataset.i=i);
+function render(){
+  for(const c of cards){
+    let x=((c.dataset.i*CW+pos)%loopW+loopW)%loopW;
+    if(x>W+CW) x-=loopW;
+    const t=(x+CW/2-W/2)/(W/2);
+    const d=Math.min(Math.abs(t),1.6);
+    const y=d*d*46, rot=t*7, sc=1-d*0.16;
+    c.style.transform=`translate3d(${x}px,calc(-50% + ${y}px),0) rotateY(${-rot}deg) scale(${sc})`;
+    c.style.zIndex=String(100-Math.round(d*40));
+    c.style.opacity=String(Math.max(.18,1-d*0.42));
+  }
+}
+function tick(ts){
+  if(!last) last=ts;
+  const dt=Math.min((ts-last)/1000,.05); last=ts;
+  if(!drag&&!reduce) pos-=22*dt;
+  if(!drag&&Math.abs(vel)>0.5){pos+=vel*dt; vel*=Math.pow(.02,dt);}
+  render(); requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+band.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:pos};band.classList.add('drag');try{band.setPointerCapture(e.pointerId)}catch(_){} vel=0;});
+band.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;pos=drag.p+dx;vel=dx*8;});
+const end=()=>{if(!drag)return;drag=null;band.classList.remove('drag');};
+band.addEventListener('pointerup',end);band.addEventListener('pointercancel',end);band.addEventListener('pointerleave',end);
+const grid=document.getElementById('grid'), items=[...grid.children];
+let f='الكل',q='';
+function apply(){items.forEach(el=>{const ok=(f==='الكل'||el.dataset.cat===f)&&(!q||el.dataset.title.toLowerCase().includes(q));el.style.display=ok?'':'none';});}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');f=c.dataset.f;apply();}));
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply();});
+const lb=document.getElementById('lb'), frame=document.getElementById('lbframe'), lt=document.getElementById('lbt'), ld=document.getElementById('lbd');
+function open(el){
+  const slug=el.dataset.slug, d=DATA[slug]||{};
+  if(d.yt){frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.yt}?autoplay=1&rel=0" title="تريلر" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;}
+  else{frame.innerHTML=`<div style="display:grid;place-items:center;height:100%;color:#9a9a9a;font-size:14px;text-align:center;padding:24px;line-height:1.9">لا يوجد تريلر مضمن لهذا العنوان على شاشة.<br><a href="https://shasha-cinema.pages.dev/posts/${slug}.html" style="color:#c9b6ff">اقرأ الخبر على الموقع</a></div>`;}
+  lt.textContent=d.t||''; ld.textContent=d.d||''; lb.classList.add('on');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-slug]'); if(t){open(t);return;}
+  if(e.target.id==='lbx'||e.target===lb){lb.classList.remove('on');frame.innerHTML='';}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');frame.innerHTML='';}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.grid .card').forEach((el,i)=>{el.style.animationDelay=(i%12)*40+'ms';});
+</script>
+</body></html>
