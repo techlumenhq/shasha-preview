@@ -58,7 +58,7 @@ h1 em{font-style:normal;color:var(--mut)}
 .strip{border-block:1px solid var(--line);margin-top:clamp(40px,7vh,80px);padding:18px 0}
 .strip-in{display:flex;justify-content:center;gap:clamp(24px,6vw,74px);flex-wrap:wrap;font-size:12px;letter-spacing:.14em;color:var(--mut)}
 .strip b{display:block;font-family:"Noto Kufi Arabic";font-size:clamp(19px,2.4vw,26px);color:var(--ink);font-weight:700;margin-bottom:2px}
-.sec{padding:clamp(64px,10vh,118px) 0 0}
+.sec{padding:clamp(46px,6.5vh,82px) 0 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
 h2{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.15;margin:0;letter-spacing:-.02em}
 .sec-head p{margin:6px 0 0;color:var(--mut);font-size:14.5px;max-width:32rem}
@@ -77,7 +77,9 @@ h2{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(26px,3.6vw,44p
 .art{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:#13131a;box-shadow:0 18px 34px -22px rgba(0,0,0,.9)}
 .art img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 .card:hover .art img{transform:scale(1.045)}
-.typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;background:linear-gradient(155deg,#2a2440 0%,#171426 55%,#0d0d13 100%);border:1px solid rgba(169,139,255,.18);border-radius:14px}
+.art img.stillimg{object-position:50% 35%;filter:brightness(.42) saturate(.75) blur(2px);transform:scale(1.12)}
+.typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;background:linear-gradient(155deg,#2a2440 0%,#171426 55%,#0d0d13 100%);border-radius:14px}
+.typo.onstill{background:linear-gradient(160deg,rgba(26,18,46,.55) 0%,rgba(10,9,16,.82) 60%,rgba(6,6,10,.94) 100%)}
 .typo span{font-size:10px;letter-spacing:.18em;color:#c4b0ff}
 .typo b{font-family:"Noto Kufi Arabic";font-size:17px;line-height:1.35;font-weight:700;color:#F4F0E9;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .typo i{font-style:normal;font-size:10px;letter-spacing:.3em;color:var(--mut)}
@@ -188,7 +190,7 @@ footer a{color:rgba(244,240,233,.8);text-decoration:none;border-bottom:1px solid
   <p class="date">موعد العرض: 18 ديسمبر 2026</p>
 </article><article class="card" data-cat="هندي" data-title="King كينغ">
   <button class="card-hit" data-slug="king-srk" data-yt="ICA0FzFn1eE" aria-label="King">
-    <span class="art"><div class="typo"><span>هندي</span><b>King</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><div class="typo"><b>King</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">هندي</span>
   </button>
   <h3>King</h3>
@@ -202,35 +204,35 @@ footer a{color:rgba(244,240,233,.8);text-decoration:none;border-bottom:1px solid
   <p class="date">موعد العرض: 11 ديسمبر 2026</p>
 </article><article class="card" data-cat="أوروبي" data-title="Proxies بروكسيز">
   <button class="card-hit" data-slug="proxies" data-yt="drVqSxPSa6w" aria-label="Proxies">
-    <span class="art"><div class="typo"><span>أوروبي</span><b>Proxies</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/proxies.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>Proxies</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">أوروبي</span>
   </button>
   <h3>Proxies</h3>
   <p class="date">موعد العرض: 11 ديسمبر 2026</p>
 </article><article class="card" data-cat="أوروبي" data-title="Permafrost بيرمافروست">
   <button class="card-hit" data-slug="permafrost" data-yt="G18Dztgn81c" aria-label="Permafrost">
-    <span class="art"><div class="typo"><span>أوروبي</span><b>Permafrost</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/permafrost.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>Permafrost</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">أوروبي</span>
   </button>
   <h3>Permafrost</h3>
   <p class="date">موعد العرض: 10 ديسمبر 2026</p>
 </article><article class="card" data-cat="أنيميشن" data-title="Sing: Holiday Dance-Off سينغ">
   <button class="card-hit" data-slug="sing-holiday-dance-off" data-yt="oY0enudBnTs" aria-label="Sing: Holiday Dance-Off">
-    <span class="art"><div class="typo"><span>أنيميشن</span><b>Sing: Holiday Dance-Off</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/sing-holiday-dance-off.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>Sing: Holiday Dance-Off</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">أنيميشن</span>
   </button>
   <h3>Sing: Holiday Dance-Off</h3>
   <p class="date">موعد العرض: 9 ديسمبر 2026</p>
 </article><article class="card" data-cat="هوليود" data-title="Harry Potter (HBO Season 1) هاري بوتر">
   <button class="card-hit" data-slug="harry-potter-hbo-season-1" data-yt="5wUzpKCAD6k" aria-label="Harry Potter (HBO Season 1)">
-    <span class="art"><div class="typo"><span>هوليود</span><b>Harry Potter (HBO Season 1)</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/harry-potter-hbo-season-1.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>Harry Potter (HBO Season 1)</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">هوليود</span>
   </button>
   <h3>Harry Potter (HBO Season 1)</h3>
   <p class="date">موعد العرض: 25 ديسمبر 2026</p>
 </article><article class="card" data-cat="هندي" data-title="O Saathi Re أو ساثي ري">
   <button class="card-hit" data-slug="o-saathi-re" data-yt="ONcwarkfq90" aria-label="O Saathi Re">
-    <span class="art"><div class="typo"><span>هندي</span><b>O Saathi Re</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/o-saathi-re.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>O Saathi Re</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">هندي</span>
   </button>
   <h3>O Saathi Re</h3>
@@ -244,7 +246,7 @@ footer a{color:rgba(244,240,233,.8);text-decoration:none;border-bottom:1px solid
   <p class="date">موعد العرض: 4 ديسمبر 2026</p>
 </article><article class="card" data-cat="هوليود" data-title="Emily in Paris: Season 6 إميلي في باريس">
   <button class="card-hit" data-slug="emily-in-paris-season-6" data-yt="1pYYKv9bjLs" aria-label="Emily in Paris: Season 6">
-    <span class="art"><div class="typo"><span>هوليود</span><b>Emily in Paris: Season 6</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/emily-in-paris-season-6.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>Emily in Paris: Season 6</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">هوليود</span>
   </button>
   <h3>Emily in Paris: Season 6</h3>
@@ -265,21 +267,21 @@ footer a{color:rgba(244,240,233,.8);text-decoration:none;border-bottom:1px solid
   <p class="date">موعد العرض: 4 ديسمبر 2026</p>
 </article><article class="card" data-cat="كوري" data-title="Mission: Cross 2 مهمة كروس 2">
   <button class="card-hit" data-slug="mission-cross-2" data-yt="VZ7k_XUDTpM" aria-label="Mission: Cross 2">
-    <span class="art"><div class="typo"><span>كوري</span><b>Mission: Cross 2</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/mission-cross-2.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>Mission: Cross 2</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">كوري</span>
   </button>
   <h3>Mission: Cross 2</h3>
   <p class="date">موعد العرض: 25 ديسمبر 2026</p>
 </article><article class="card" data-cat="عربي" data-title="النفس المطمئنة Obsess">
   <button class="card-hit" data-slug="alnafs-almutmainna" data-yt="xo0g9Y5syCE" aria-label="النفس المطمئنة">
-    <span class="art"><div class="typo"><span>عربي</span><b>النفس المطمئنة</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+    <span class="art"><img class="stillimg" src="img/still/alnafs-almutmainna.jpg" alt="" decoding="async" aria-hidden="true"><div class="typo onstill"><b>النفس المطمئنة</b><i>شاشة</i></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
     <span class="tag">عربي</span>
   </button>
   <h3>النفس المطمئنة</h3>
   <p class="date">معروض منذ: 30 أكتوبر 2026 على نتفليكس</p>
 </article><article class="card" data-cat="تايلاندي" data-title="Empress of Flames إمبراطورة اللهب">
   <button class="card-hit" data-slug="empress-of-flames" data-yt="" aria-label="Empress of Flames">
-    <span class="art"><div class="typo"><span>تايلاندي</span><b>Empress of Flames</b><i>شاشة</i></div></span>
+    <span class="art"><div class="typo"><b>Empress of Flames</b><i>شاشة</i></div></span>
     <span class="tag">تايلاندي</span>
   </button>
   <h3>Empress of Flames</h3>
