@@ -101,16 +101,191 @@
     });
   }
 
+  /* ---------- Arabic dates: freshness + countdown ---------- */
+  var MONTHS = { 'يناير': 0, 'فبراير': 1, 'مارس': 2, 'أبريل': 3, 'ابريل': 3, 'مايو': 4, 'يونيو': 5, 'يوليو': 6, 'أغسطس': 7, 'اغسطس': 7, 'سبتمبر': 8, 'أكتوبر': 9, 'اكتوبر': 9, 'نوفمبر': 10, 'ديسمبر': 11 };
+  var DATE_RE = /(?:(\d{1,2})\s+)?(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s+(\d{4})/;
+  function parseArabicDate(text) {
+    var m = DATE_RE.exec(text || '');
+    if (!m) return null;
+    var approx = !m[1];
+    return { date: new Date(+m[3], MONTHS[m[2]], approx ? 1 : +m[1]), approx: approx };
+  }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function daysUntil(text, ref) {
+    var p = parseArabicDate(text);
+    if (!p) return null;
+    return Math.round((p.date - startOfDay(ref || new Date())) / 86400000);
+  }
+  function isPast(p, ref) {
+    var today = startOfDay(ref || new Date());
+    if (!p.approx) return p.date < today;
+    /* month-only date: only "past" once the whole month has ended */
+    return new Date(p.date.getFullYear(), p.date.getMonth() + 1, 1) <= today;
+  }
+  function countdownLabel(diff) {
+    if (diff === 0) return 'اليوم';
+    if (diff === 1) return 'غداً';
+    if (diff === 2) return 'بعد يومين';
+    if (diff <= 10) return 'بعد ' + diff + ' أيام';
+    return 'بعد ' + diff + ' يوماً';
+  }
+  if (typeof window !== 'undefined') {
+    window.__shasha = { parseArabicDate: parseArabicDate, daysUntil: daysUntil, countdownLabel: countdownLabel };
+  }
+  function freshenText(text) {
+    var p = parseArabicDate(text);
+    if (p && isPast(p)) return text.replace('موعد العرض:', 'معروض منذ:');
+    return text;
+  }
+  function processDateEl(el, withBadge) {
+    if (!el || el.dataset.shashaDate) return;
+    el.dataset.shashaDate = '1';
+    var p = parseArabicDate(el.textContent);
+    if (!p) return;
+    if (isPast(p)) {
+      el.textContent = el.textContent.replace('موعد العرض:', 'معروض منذ:');
+      return;
+    }
+    if (withBadge && !p.approx) {
+      var diff = Math.round((p.date - startOfDay(new Date())) / 86400000);
+      if (diff >= 0 && diff <= 90) {
+        var badge = document.createElement('span');
+        badge.className = 'cd-badge';
+        badge.textContent = countdownLabel(diff);
+        el.appendChild(document.createTextNode(' '));
+        el.appendChild(badge);
+      }
+    }
+  }
+  function processDates(root) {
+    var scope = root || document;
+    [].forEach.call(scope.querySelectorAll('.card .date'), function (el) { processDateEl(el, true); });
+    [].forEach.call(scope.querySelectorAll('.up-txt i'), function (el) { processDateEl(el, true); });
+    [].forEach.call(scope.querySelectorAll('.bc-meta i'), function (el) { processDateEl(el, false); });
+    [].forEach.call(scope.querySelectorAll('[data-meta]'), function (el) {
+      el.setAttribute('data-meta', freshenText(el.getAttribute('data-meta') || ''));
+    });
+  }
+  /* post page: .facts release date vs .note wording */
+  (function () {
+    var note = document.querySelector('.pbody .note');
+    var facts = document.querySelector('.facts');
+    if (!note || !facts) return;
+    var release = null;
+    [].forEach.call(facts.querySelectorAll('dt'), function (dt) {
+      if (release) return;
+      var label = dt.textContent.trim();
+      if (label === 'موعد العرض' || label === 'الموعد') {
+        var dd = dt.nextElementSibling;
+        if (dd) release = parseArabicDate(dd.textContent);
+        if (release && isPast(release) && label === 'موعد العرض') dt.textContent = 'معروض منذ';
+      }
+    });
+    if (release && isPast(release)) {
+      note.textContent = note.textContent
+        .replace('فالعمل لم يُعرض بعد ولم نشاهده', 'وقد بدأ عرض العمل ولم نشاهده بعد')
+        .replace('فالمسلسل يُطرح اليوم ولم نشاهده', 'وقد بدأ عرض المسلسل ولم نشاهده بعد')
+        .replace('لم يُعرض بعد', 'بدأ عرضه');
+    }
+  })();
+
+  /* ---------- watchlist «قائمتي» ---------- */
+  var WL_KEY = 'shasha-watchlist-v1';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(WL_KEY) || '[]') || []; } catch (_) { saved = []; }
+  if (!Array.isArray(saved)) saved = [];
+  var applyHomeFilter = null;
+  function isSaved(slug) { return !!slug && saved.indexOf(slug) > -1; }
+  function slugOf(card) {
+    if (!card) return null;
+    var a = card.tagName === 'A' ? card : card.querySelector('a[href]');
+    var href = a ? (a.getAttribute('href') || '') : '';
+    var m = /posts\/([^\/]+)\.html/.exec(href);
+    return m ? m[1] : null;
+  }
+  function persistSaved() {
+    try { localStorage.setItem(WL_KEY, JSON.stringify(saved)); } catch (_) {}
+  }
+  function updateWatchUI() {
+    [].forEach.call(document.querySelectorAll('.watch-btn'), function (b) {
+      var on = isSaved(b.dataset.slug);
+      b.classList.toggle('on', on);
+      b.textContent = on ? '★' : '☆';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = on ? 'إزالة من قائمتي' : 'حفظ في قائمتي';
+      b.setAttribute('aria-label', b.title);
+    });
+    var count = document.querySelector('.watch-count');
+    if (count) count.textContent = saved.length ? '(' + saved.length + ')' : '';
+  }
+  function addWatchBtn(card) {
+    if (!card || card.querySelector(':scope > .watch-btn')) return;
+    var slug = slugOf(card);
+    if (!slug) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'watch-btn';
+    b.dataset.slug = slug;
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var i = saved.indexOf(slug);
+      if (i > -1) saved.splice(i, 1); else saved.push(slug);
+      persistSaved();
+      updateWatchUI();
+      if (applyHomeFilter) applyHomeFilter();
+    });
+    card.appendChild(b);
+  }
+  function processCards(root) {
+    var scope = root || document;
+    [].forEach.call(scope.querySelectorAll('.card, .up'), addWatchBtn);
+    processDates(scope);
+    updateWatchUI();
+  }
+  processCards(document);
+  /* «قائمتي» chip in the home filters (bound by the filter block below) */
+  (function () {
+    var filters = document.querySelector('.filters');
+    var gridEl = document.getElementById('grid');
+    if (!filters || !gridEl || gridEl.dataset.filterable !== '1') return;
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip watch-chip';
+    chip.dataset.f = '__watchlist';
+    chip.innerHTML = '★ قائمتي <span class="watch-count"></span>';
+    var search = filters.querySelector('.searchbox');
+    if (search) filters.insertBefore(chip, search); else filters.appendChild(chip);
+    updateWatchUI();
+  })();
+
   /* ---------- home filters ---------- */
   var grid = document.getElementById('grid');
   if (grid && grid.dataset.filterable === '1') {
     var items = [].slice.call(grid.children), f = 'الكل', q = '';
+    var emptyMsg = document.createElement('div');
+    emptyMsg.className = 'watch-empty';
+    emptyMsg.textContent = 'قائمتك فارغة هنا — اضغط نجمة ☆ على أي عمل باش تحفظو في «قائمتي».';
+    emptyMsg.hidden = true;
+    grid.parentNode.insertBefore(emptyMsg, grid.nextSibling);
     var apply = function () {
+      var visible = 0;
       items.forEach(function (el) {
-        var ok = (f === 'الكل' || el.dataset.cat === f) && (!q || el.dataset.title.toLowerCase().indexOf(q) > -1);
+        var inFilter = f === 'الكل' || (f === '__watchlist' ? isSaved(slugOf(el)) : el.dataset.cat === f);
+        var ok = inFilter && (!q || el.dataset.title.toLowerCase().indexOf(q) > -1);
         el.style.display = ok ? '' : 'none';
+        if (ok) visible++;
       });
+      /* saved upcoming titles live in the rail, not the grid: filter it too */
+      var savedUp = 0;
+      [].forEach.call(document.querySelectorAll('.up'), function (el) {
+        var show = f !== '__watchlist' || isSaved(slugOf(el));
+        el.style.display = show ? '' : 'none';
+        if (f === '__watchlist' && show) savedUp++;
+      });
+      emptyMsg.hidden = !(f === '__watchlist' && visible === 0 && savedUp === 0);
     };
+    applyHomeFilter = apply;
     [].forEach.call(document.querySelectorAll('.chip[data-f]'), function (c) {
       c.addEventListener('click', function () {
         [].forEach.call(document.querySelectorAll('.chip[data-f]'), function (x) { x.classList.remove('on'); });
@@ -166,5 +341,9 @@
       run(q0);
     });
     box.addEventListener('input', function (e) { run(e.target.value); });
+    /* search results are rendered dynamically: freshen dates + watchlist there too */
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(function () { processCards(out); }).observe(out, { childList: true });
+    }
   }
 })();
