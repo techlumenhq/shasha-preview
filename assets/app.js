@@ -63,22 +63,6 @@
     [].forEach.call(document.querySelectorAll('.rv'), function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- trailer facades ---------- */
-  [].forEach.call(document.querySelectorAll('[data-trailer]'), function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      var id = el.getAttribute('data-trailer');
-      if (!id) return;
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      frame.title = 'تريلر رسمي';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      el.parentNode.innerHTML = '';
-      el.parentNode.appendChild(frame);
-    });
-  });
-
   /* ---------- lightbox (cards) ---------- */
   var lb = document.getElementById('lb');
   if (lb) {
